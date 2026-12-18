@@ -8,10 +8,11 @@ _ft_strlen:
     je _done           ; If the string pointer is null, jump to _done
 
 _loop:
+    cmp byte [rdi], 0  ; Compare current byte at rdi with null byte
+    je _done          ; If null, jump to _done
     inc r9             ; Increment the counter (r9)
     inc rdi            ; Move to the next character in the string
-    cmp byte [rdi], 0  ; Compare current byte at rdi with null byte
-    jne _loop          ; If not null, continue looping
+    j _loop
 
 _done:
     mov rax, r9        ; Return the result in rax (length of the string)
